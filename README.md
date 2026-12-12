@@ -6,6 +6,8 @@ This project brings together 19 years of housing, employment and banking data fo
 
 ## Where did the 190,400 commuters come from?
 
+![Three countries of residence account for 190,400 workers. The housing panel traces four quarterly index readings to the 2023 average.](reports/commuters.png)
+
 The overview rounds the 2023 cross-border worker count to 190K. The exact total comes from three rows in the cleaned data.
 
 | Country of residence | Workers in the 2023 snapshot |
@@ -42,7 +44,13 @@ SQLite includes views for affordability, cross-border employment, banking growth
 
 - The [tracked-file inventory](data/raw/input_inventory.json) records row counts and hashes for this snapshot. The [earlier collection log](data/raw/_provenance.json) records the collector's reported status at the time. For example, the current commuter CSV has 57 rows and the current house-price CSV has 31,528 rows. The exact retrieval history of later file replacements is unrecorded.
 - Eurostat is the source for the house price index and housing cost overburden series. The ECB Data Portal is the reference for banking assets. STATEC publishes cross-border worker counts by country of residence. [Eurostat](https://ec.europa.eu/eurostat) · [ECB Data Portal](https://data.ecb.europa.eu/) · [STATEC](https://lustat.statec.lu/)
-- The cleaner uses reference values where some inputs are missing and interpolates parts of the wage and employment series. The current SQLite build has no Luxembourg financial-sector employment share for 2023. The financial employment chart in the original third dashboard export shows an older snapshot.
+- The cleaner uses reference values where some inputs are missing and interpolates parts of the wage and employment series. Across all 114 country-years from 2005 through 2023, both financial employment fields (`fin_emp_ths` and `fin_emp_share`) are missing in SQLite. They cannot support an employment-share trend. The financial employment chart on page three of the original dashboard uses an older snapshot and should be excluded from comparisons.
+
+## Verify the published figures
+
+Run `python verify_snapshot.py` from the repository root. This read-only check compares the three country totals in the raw and cleaned files with SQLite, recomputes the 2023 index from the four existing-dwelling quarters and checks employment coverage. The Power BI report reads clean CSVs directly. SQLite provides an independent way to inspect the same figures.
+
+The 2023 annual index fell 11.09% from the previous year. A household affordability comparison would also need income and financing costs. The index alone cannot establish that buying became easier.
 
 ## Open or rebuild
 
